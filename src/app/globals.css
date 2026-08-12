@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink-950: #0a0a0c;
+  --color-ink-900: #131316;
+  --color-ink-800: #1d1d21;
+  --color-ink-700: #2a2a2f;
+  --color-ink-600: #3f3f46;
+  --color-ink-400: #8a8a92;
+
+  --color-bone-50: #f8f6ef;
+  --color-bone-100: #efebdd;
+  --color-bone-200: #ddd6c2;
+
+  --color-flame-400: #ff8a5c;
+  --color-flame-500: #ff4d1f;
+  --color-flame-600: #e0330a;
+  --color-flame-700: #a82708;
+
+  --color-magenta-400: #ff5fa8;
+  --color-magenta-500: #ff2e8c;
+  --color-magenta-600: #d81877;
+
+  --color-acid-400: #d7ff3f;
+  --color-acid-500: #bfe823;
+
+  --background: var(--color-ink-950);
+  --foreground: var(--color-bone-50);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-ink-950: var(--color-ink-950);
+  --color-ink-900: var(--color-ink-900);
+  --color-ink-800: var(--color-ink-800);
+  --color-ink-700: var(--color-ink-700);
+  --color-ink-600: var(--color-ink-600);
+  --color-ink-400: var(--color-ink-400);
+
+  --color-bone-50: var(--color-bone-50);
+  --color-bone-100: var(--color-bone-100);
+  --color-bone-200: var(--color-bone-200);
+
+  --color-flame-400: var(--color-flame-400);
+  --color-flame-500: var(--color-flame-500);
+  --color-flame-600: var(--color-flame-600);
+  --color-flame-700: var(--color-flame-700);
+
+  --color-magenta-400: var(--color-magenta-400);
+  --color-magenta-500: var(--color-magenta-500);
+  --color-magenta-600: var(--color-magenta-600);
+
+  --color-acid-400: var(--color-acid-400);
+  --color-acid-500: var(--color-acid-500);
+
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jbmono);
+}
+
+* {
+  border-color: var(--color-ink-700);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.font-mono {
+  font-family: var(--font-mono), "Courier New", monospace;
+}
+
+/* Fine grain texture overlay, used on dark sections for a printed/screen-tone feel */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Flame gradient, the brand's primary accent treatment */
+.text-flame-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-flame-400),
+    var(--color-flame-500) 45%,
+    var(--color-magenta-500) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-flame-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-flame-500),
+    var(--color-magenta-500) 100%
+  );
+}
+
+/* Sticker-style dashed badge, used for "1 OF 1" / "UPCYCLED" style tags */
+.sticker {
+  border: 1.5px dashed currentColor;
+  border-radius: 999px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
